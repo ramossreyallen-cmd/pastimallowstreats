@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastimallow Treats - Fluffy Sweet Happiness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* --- CSS Variables --- */
+    :root {
+      --soft-brown: #f5e9dd;
+      --pastel-pink: #ffb6b9;
+      --light-green: #d4f0d4;
+      --cream: #fff9f0;
+      --dark-brown: #5a4a3a;
+      --button-brown: #5a4a3a;
+      --text-dark: #5a4a3a;
+      --dusty-rose: #B87D7D;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    /* --- Global Styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--soft-brown);
+      color: var(--text-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* --- Header Styles --- */
+    header {
+      background-color: var(--cream);
+      padding: 15px 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .logo img {
+      height: 50px;
+      transition: var(--transition);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav li {
+      margin-left: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--pastel-pink);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--pastel-pink);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      position: relative;
+      height: 70vh;
+      background: linear-gradient(rgba(245, 233, 221, 0.7), rgba(245, 233, 221, 0.7)), 
+                  url('IMG_1081.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      z-index: 2;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: var(--text-dark);
+    }
+
+    .btn {
+      background-color: var(--button-brown);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background-color: #3d3328;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Flavors Section --- */
+    .flavors {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2rem;
+      color: var(--text-dark);
+    }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .flavor-card {
+      background-color: var(--cream);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .flavor-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .flavor-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(transparent, rgba(255, 255, 255, 0.7));
+    }
+
+    .flavor-content {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flavor-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .flavor-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .flavor-emoji {
+      font-size: 1.2rem;
+    }
+
+    .flavor-description {
+      margin-bottom: 1rem;
+      color: var(--dark-brown);
+    }
+
+    .flavor-options {
+      margin-bottom: 1.5rem;
+    }
+
+    .quantity-selector {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background-color: white;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: right;
+    }
+
+    .add-to-cart {
+      background-color: var(--button-brown);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+      margin-top: auto;
+    }
+
+    .add-to-cart:hover {
+      background-color: #3d3328;
+      box-shadow: 0 0 10px rgba(90, 74, 58, 0.7);
+    }
+
+    /* --- Cart Styles --- */
+    .cart-container {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100vh;
+      background-color: var(--cream);
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item-details {
+      flex-grow: 1;
+    }
+
+    .item-name {
+      font-weight: 600;
+    }
+
+    .item-quantity {
+      color: var(--dark-brown);
+      font-size: 0.9rem;
+    }
+
+    .item-price {
+      font-weight: 700;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+
+    .cart-summary {
+      padding: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #eee;
+    }
+
+    .checkout-button {
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--button-brown);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+    }
+
+    .checkout-button:hover {
+      background-color: #3d3328;
+      box-shadow: 0 0 15px rgba(90, 74, 58, 0.7);
+    }
+
+    .cart-icon {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: var(--button-brown);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      z-index: 99;
+      transition: var(--transition);
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.1);
+      background-color: #3d3328;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--light-green);
+      color: var(--text-dark);
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* --- About & Contact Sections --- */
+    .about, .contact {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about h2, .contact h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: var(--text-dark);
+    }
+
+    .about p, .contact p {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 1rem;
+      color: var(--dark-brown);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: var(--pastel-pink);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-logo img {
+      height: 50px;
+    }
+
+    .footer-tagline {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pastel-pink);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+      background-color: var(--light-green);
+    }
+
+    .copyright {
+      color: var(--cream);
+      font-size: 0.9rem;
+    }
+
+    /* --- Responsive Styles --- */
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--cream);
+        flex-direction: column;
+        padding: 1rem 0;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav li {
+        margin: 0;
+        text-align: center;
+      }
+
+      nav a {
+        display: block;
+        padding: 1rem;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+
+      .flavors, .about, .contact {
+        padding: 3rem 1rem;
+      }
+
+      .cart-container {
+        width: 100%;
+        right: -100%;
+      }
+    }
+
+    /* --- Animation for adding to cart --- */
+    @keyframes addToCart {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .add-to-cart-animation {
+      animation: addToCart 0.5s ease;
+    }
+
+    /* --- Flavor Card Colors with Gradient --- */
+    .flavor-card:nth-child(1) .flavor-image {
+      background: linear-gradient(135deg, #d4f0d4 0%, #ffffff 100%); /* Matcha */
+    }
+
+    .flavor-card:nth-child(2) .flavor-image {
+      background: linear-gradient(135deg, #e8d5c4 0%, #ffffff 100%); /* Chocolate */
+    }
+
+    .flavor-card:nth-child(3) .flavor-image {
+      background: linear-gradient(135deg, var(--dusty-rose) 0%, #ffffff 100%); /* Strawberry */
+    }
+
+    .flavor-card:nth-child(4) .flavor-image {
+      background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 100%); /* Cookies & Cream */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <button class="mobile-menu-btn">☰</button>
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#flavors">Flavors</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="logo">
+        <img src="IMG_1081.jpg" alt="Pastimallow Treats Logo">
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Fluffy. Creamy. Sweet happiness in every bite!</h2>
+      <p>Piliin, Ilagay sa Cart, Checkout — your favorite pastimallows delivered fresh!</p>
+      <button class="btn" onclick="document.getElementById('flavors').scrollIntoView({behavior:'smooth'})">Order Now</button>
+    </div>
+  </section>
+
+  <!-- Flavors Section -->
+  <section id="flavors" class="flavors">
+    <h2 class="section-title">Our Delicious Flavors</h2>
+    <div class="flavors-grid">
+      <!-- Matcha Flavor -->
+      <div class="flavor-card">
+        <div class="flavor-image"></div>
+        <div class="flavor-content">
+          <div class="flavor-header">
+            <h3 class="flavor-name">Matcha</h3>
+            <span class="flavor-emoji">🍵</span>
+          </div>
+          <p class="flavor-description">Earthy, refreshing, perfectly green.</p>
+          <div class="flavor-options">
+            <select class="quantity-selector" data-flavor="matcha">
+              <option value="3" data-price="45">3 pcs — ₱45</option>
+              <option value="6" data-price="90">6 pcs — ₱90</option>
+              <option value="12" data-price="120">12 pcs — ₱120</option>
+              <option value="20" data-price="200">20 pcs — ₱200</option>
+            </select>
+            <div class="price">₱45</div>
+          </div>
+          <button class="add-to-cart" data-flavor="matcha">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Chocolate Flavor -->
+      <div class="flavor-card">
+        <div class="flavor-image"></div>
+        <div class="flavor-content">
+          <div class="flavor-header">
+            <h3 class="flavor-name">Chocolate</h3>
+            <span class="flavor-emoji">🍫</span>
+          </div>
+          <p class="flavor-description">Rich, creamy indulgence.</p>
+          <div class="flavor-options">
+            <select class="quantity-selector" data-flavor="chocolate">
+              <option value="3" data-price="45">3 pcs — ₱45</option>
+              <option value="6" data-price="90">6 pcs — ₱90</option>
+              <option value="12" data-price="120">12 pcs — ₱120</option>
+              <option value="20" data-price="200">20 pcs — ₱200</option>
+            </select>
+            <div class="price">₱45</div>
+          </div>
+          <button class="add-to-cart" data-flavor="chocolate">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Strawberry Flavor -->
+      <div class="flavor-card">
+        <div class="flavor-image"></div>
+        <div class="flavor-content">
+          <div class="flavor-header">
+            <h3 class="flavor-name">Strawberry</h3>
+            <span class="flavor-emoji">🍓</span>
+          </div>
+          <p class="flavor-description">Sweet and fruity delight.</p>
+          <div class="flavor-options">
+            <select class="quantity-selector" data-flavor="strawberry">
+              <option value="3" data-price="45">3 pcs — ₱45</option>
+              <option value="6" data-price="90">6 pcs — ₱90</option>
+              <option value="12" data-price="120">12 pcs — ₱120</option>
+              <option value="20" data-price="200">20 pcs — ₱200</option>
+            </select>
+            <div class="price">₱45</div>
+          </div>
+          <button class="add-to-cart" data-flavor="strawberry">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Cookies & Cream Flavor -->
+      <div class="flavor-card">
+        <div class="flavor-image"></div>
+        <div class="flavor-content">
+          <div class="flavor-header">
+            <h3 class="flavor-name">Cookies & Cream</h3>
+            <span class="flavor-emoji">🍪</span>
+          </div>
+          <p class="flavor-description">Crunchy and velvety — cookies inside.</p>
+          <div class="flavor-options">
+            <select class="quantity-selector" data-flavor="cookies-cream">
+              <option value="3" data-price="45">3 pcs — ₱45</option>
+              <option value="6" data-price="90">6 pcs — ₱90</option>
+              <option value="12" data-price="120">12 pcs — ₱120</option>
+              <option value="20" data-price="200">20 pcs — ₱200</option>
+            </select>
+            <div class="price">₱45</div>
+          </div>
+          <button class="add-to-cart" data-flavor="cookies-cream">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Pastimallows</h2>
+    <p>Pastimallows is a local sweet treat business that combines the classic Filipino pastillas with soft, fluffy marshmallows. We make every piece by hand using high-quality ingredients and a whole lot of love!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or special requests? We'd love to hear from you!</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fab fa-instagram"></i>
+        <span>@pastimallow_treats</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <span>+63 919 273 9616</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>pastimallows@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart -->
+  <div class="cart-container" id="cart">
+    <div class="cart-header">
+      <h3 class="cart-title">Your Cart</h3>
+      <button class="close-cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <!-- Cart items will be added here dynamically -->
+      <div class="empty-cart-message">Your cart is empty</div>
+    </div>
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="subtotal">₱0</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping:</span>
+        <span id="shipping">₱0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total:</span>
+        <span id="total">₱0</span>
+      </div>
+      <button class="checkout-button">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Cart Icon -->
+  <div class="cart-icon" id="cart-icon">
+    <i class="fas fa-shopping-cart"></i>
+    <div class="cart-count" id="cart-count">0</div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="IMG_1081.jpg" alt="Pastimallow Treats Logo">
+      </div>
+      <p class="footer-tagline">Made with love and fluff — Pastimallow Treats 🍡</p>
+      <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      </div>
+      <p class="copyright">© 2025 Pastimallow Treats. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('show');
+    });
+
+    // Cart functionality
+    const cartIcon = document.getElementById('cart-icon');
+    const cart = document.getElementById('cart');
+    const closeCart = document.querySelector('.close-cart');
+    const cartItems = document.getElementById('cart-items');
+    const cartCount = document.getElementById('cart-count');
+    const subtotalEl = document.getElementById('subtotal');
+    const shippingEl = document.getElementById('shipping');
+    const totalEl = document.getElementById('total');
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    const quantitySelectors = document.querySelectorAll('.quantity-selector');
+
+    let cartItemsData = [];
+
+    // Toggle cart
+    cartIcon.addEventListener('click', function() {
+      cart.classList.add('cart-open');
+    });
+
+    closeCart.addEventListener('click', function() {
+      cart.classList.remove('cart-open');
+    });
+
+    // Update price display when quantity changes
+    quantitySelectors.forEach(selector => {
+      selector.addEventListener('change', function() {
+        const selectedOption = this.options[this.selectedIndex];
+        const price = selectedOption.getAttribute('data-price');
+        this.parentElement.querySelector('.price').textContent = `₱${price}`;
+      });
+    });
+
+    // Add to cart functionality
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const flavor = this.getAttribute('data-flavor');
+        const selector = document.querySelector(`.quantity-selector[data-flavor="${flavor}"]`);
+        const selectedOption = selector.options[selector.selectedIndex];
+        const quantity = parseInt(selectedOption.value);
+        const price = parseInt(selectedOption.getAttribute('data-price'));
+        
+        addToCart(flavor, quantity, price);
+        
+        // Animation feedback
+        this.classList.add('add-to-cart-animation');
+        setTimeout(() => {
+          this.classList.remove('add-to-cart-animation');
+        }, 500);
+      });
+    });
+
+    function addToCart(flavor, quantity, price) {
+      // Check if item already in cart
+      const existingItemIndex = cartItemsData.findIndex(item => item.flavor === flavor && item.quantity === quantity);
+      
+      if (existingItemIndex !== -1) {
+        // Update quantity if same flavor and quantity already in cart
+        cartItemsData[existingItemIndex].quantity += quantity;
+      } else {
+        // Add new item to cart
+        const flavorNames = {
+          'matcha': 'Matcha',
+          'chocolate': 'Chocolate',
+          'strawberry': 'Strawberry',
+          'cookies-cream': 'Cookies & Cream'
+        };
+        
+        cartItemsData.push({
+          flavor: flavor,
+          name: flavorNames[flavor],
+          quantity: quantity,
+          price: price
+        });
+      }
+      
+      updateCart();
+      cart.classList.add('cart-open');
+    }
+
+    function updateCart() {
+      // Clear cart items
+      cartItems.innerHTML = '';
+      
+      if (cartItemsData.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart-message">Your cart is empty</div>';
+        cartCount.textContent = '0';
+        subtotalEl.textContent = '₱0';
+        shippingEl.textContent = '₱0';
+        totalEl.textContent = '₱0';
+        return;
+      }
+      
+      let totalItems = 0;
+      let subtotal = 0;
+      
+      // Add each item to cart
+      cartItemsData.forEach((item, index) => {
+        totalItems += item.quantity;
+        subtotal += item.price;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+          <div class="item-details">
+            <div class="item-name">${item.name}</div>
+            <div class="item-quantity">${item.quantity} pcs</div>
+          </div>
+          <div class="item-price">₱${item.price}</div>
+          <button class="remove-item" data-index="${index}">×</button>
+        `;
+        
+        cartItems.appendChild(cartItem);
+      });
+      
+      // Add event listeners to remove buttons
+      document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          cartItemsData.splice(index, 1);
+          updateCart();
+        });
+      });
+      
+      // Calculate shipping (free for orders over ₱200)
+      const shipping = subtotal >= 200 ? 0 : 50;
+      const total = subtotal + shipping;
+      
+      // Update cart summary
+      cartCount.textContent = totalItems;
+      subtotalEl.textContent = `₱${subtotal}`;
+      shippingEl.textContent = `₱${shipping}`;
+      totalEl.textContent = `₱${total}`;
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          document.getElementById('nav-menu').classList.remove('show');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
